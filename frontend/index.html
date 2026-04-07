@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Review</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* ── Search row with button ── */
+      .search-wrap {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .search-input-wrap {
+        position: relative;
+        flex: 1;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-3);
+        display: flex;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .search-btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--r);
+        padding: 10px 16px;
+        font-family: "Geist", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background 0.18s,
+          transform 0.13s,
+          box-shadow 0.18s;
+        box-shadow: 0 2px 10px rgba(200, 98, 42, 0.28);
+        flex-shrink: 0;
+      }
+
+      .search-btn:hover {
+        background: #b3551f;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 18px rgba(200, 98, 42, 0.38);
+      }
+
+      .search-btn:active {
+        transform: translateY(0);
+      }
+
+      /* ── Error message styling ── */
+      .error-msg {
+        background: #fff0ee;
+        border: 1.5px solid #f5c0b8;
+        color: var(--danger);
+        border-radius: var(--r);
+        padding: 9px 13px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .field input.invalid,
+      .field textarea.invalid {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.13);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Header ── -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-mark">CR</span>
+          <span class="logo-name">Company Review</span>
+        </div>
+        <p class="header-tagline">Honest company reviews, by the people.</p>
+      </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="main-grid">
+      <!-- Left: Form -->
+      <section class="panel form-panel">
+        <div class="panel-label">Write a Review</div>
+
+        <form id="reviewForm">
+          <div class="field">
+            <label for="companyName">Company Name</label>
+            <input
+              id="companyName"
+              type="text"
+              placeholder="e.g. Anthropic, Google…"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="pros">Pros</label>
+            <textarea
+              id="pros"
+              placeholder="What did you love about working here?"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="cons">Cons</label>
+            <textarea
+              id="cons"
+              placeholder="What could be improved?"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label>Rating</label>
+            <div class="star-row" id="starRow">
+              <button type="button" class="star" data-value="1">★</button>
+              <button type="button" class="star" data-value="2">★</button>
+              <button type="button" class="star" data-value="3">★</button>
+              <button type="button" class="star" data-value="4">★</button>
+              <button type="button" class="star" data-value="5">★</button>
+            </div>
+            <input type="hidden" id="ratingValue" value="0" />
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Submit Review
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Search + Results -->
+      <section class="panel results-panel">
+        <div class="panel-label">Browse Reviews</div>
+
+        <!-- Search row with button -->
+        <div class="search-wrap">
+          <div class="search-input-wrap">
+            <span class="search-icon">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="text"
+              class="search-input"
+              placeholder="Search by company name…"
+              autocomplete="off"
+            />
+          </div>
+          <button id="searchBtn" class="search-btn" type="button">
+            Search
+          </button>
+        </div>
+
+        <!-- Results list -->
+        <div id="reviewList" class="review-list">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🏢</div>
+            <p>No reviews yet.<br />Be the first to share your experience.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
